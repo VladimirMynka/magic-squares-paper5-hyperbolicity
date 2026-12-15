@@ -1,0 +1,6 @@
+name = "certificates"
+defaultTargets = ["Certificates"]
+
+[[lean_lib]]
+name = "Certificates"
+roots = ["Certificates.Wave3_H_EightNineCarlson", "Certificates.Wave4_L_Core", "Certificates.Wave5_O_NineNineGenus2", "Certificates.Wave5_P_EightNineODE", "Certificates.Wave6_Q_NineNineGenus2Tight", "Certificates.Wave6_R_EightNineJetsBounds"]

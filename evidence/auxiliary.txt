@@ -1,0 +1,29 @@
++ set -eu
++ bash pencil.sh
++ for f in nodes contact order
++ lean nodes.lean
+'Wave4L.Nodes.orb8' does not depend on any axioms
+'Wave4L.Nodes.orb9' does not depend on any axioms
+'Wave4L.Nodes.sumLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4L.Nodes.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4L.Nodes.partialBound' does not depend on any axioms
+'Wave4L.Nodes.contactWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4L.Nodes.cap' does not depend on any axioms
++ for f in nodes contact order
++ lean contact.lean
+'Wave4L.Contact.costs' does not depend on any axioms
+'Wave4L.Contact.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4L.Contact.capacities' does not depend on any axioms
++ for f in nodes contact order
++ lean order.lean
+'OrderBound.angular' depends on axioms: [propext, Quot.sound]
+'OrderBound.budgets' does not depend on any axioms
++ for f in strip deletions gen7s
++ node strip.js /home/codex/work/magic-squares/lean/open-problems/OpenProblems/Wave4_L_Hyperbolicity.lean
++ for f in strip deletions gen7s
++ node deletions.js /home/codex/work/magic-squares/lean/open-problems/OpenProblems/Wave4_L_Hyperbolicity.lean
++ for f in strip deletions gen7s
++ node gen7s.js /home/codex/work/magic-squares/lean/open-problems/OpenProblems/Wave4_L_Hyperbolicity.lean
+free [ 305 ] 306 [ 1, 4, 16 ]
++ python3 second_prime.py /home/codex/work/magic-squares/lean/hyperbolicity-jets-cert/Wave3_H_EightNineCarlson.lean h.json
+reports/runs/second-prime/report.md

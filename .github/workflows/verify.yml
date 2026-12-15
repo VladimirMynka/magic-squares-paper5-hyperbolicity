@@ -1,0 +1,49 @@
+name: Verify Lean 4.36.0 Kernel & Evidence (Paper 5)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Pure Lean 4.36.0 Kernel Replay (Certificates)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c evidence/SHA256SUMS
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check Lean toolchain version
+        run: lean --version
+
+      - name: Build Certificates
+        working-directory: lean/hyperbolicity-jets-cert
+        run: lake build
+
+      - name: Replay all six Certificates modules through leanchecker (8 MiB stack)
+        working-directory: lean/hyperbolicity-jets-cert
+        run: |
+          ulimit -s 8192
+          lake env leanchecker -v
+
+      - name: Audit axioms (byte-identical to evidence/axiom_report.txt)
+        working-directory: lean/hyperbolicity-jets-cert
+        run: |
+          lake env lean AxiomCheck.lean > .lake/axiom_check_ci.txt
+          diff -u ../../evidence/axiom_report.txt .lake/axiom_check_ci.txt
+          ! grep -E '(sorryAx|ofReduceBool|ofTrustCompiler)' .lake/axiom_check_ci.txt
