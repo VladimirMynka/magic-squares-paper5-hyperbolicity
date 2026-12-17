@@ -1,0 +1,76 @@
+Exact modular rank certificates for symmetric tensors
+
+Scope and reproduction
+Run scripts/replay.sh as in README.md. Its matrix stage is scripts/matrices.sh.
+Read the extended monograph §§5.1–5.4 and §§5.10 ff. for the divisorial
+reductions, then Appendices E and I for the generators. These are external
+calculations. None of the 3,281 ranks is a Lean theorem about a jet bundle.
+The weight-40, 56, 87 existence proofs instead use the local representation
+sum in §8 of the short manuscript.
+
+The ordered work lists in evidence/ are the inputs to higher.sh and ranks.sh.
+Each key gives the mask, order m and character r. The following number is
+the stopping nullity. The recorded coverage by mask is
+
+                        383    510   495   511   total
+jobs (prepare.js)       706    389   198   153   1446
+smoothJobs              668    938   229     0   1835
+
+Higher jobs cover orders 12 through 24 on deletions and 12, 16, 24 on
+511. Smooth jobs cover orders 1 through 12 (smooth.js, 1547 systems)
+plus 13 through 16 on 510 (smooth510.js, 288 systems). A job represents
+a surviving character orbit, not an individual curve or a sampled order.
+Use the archive's reps on 511 and the least submask under the stabilizer
+otherwise. The generators remove odd parity, impossible bidegrees and
+characters eliminated by branch restrictions before constructing columns.
+Thus the lists alone do not prove completeness. The stripping inequalities,
+group action and basis argument are in the monograph.
+
+Matrix over Q
+Write h_i for remaining denominator exponents (zero at a missing bit),
+b=sum(h_i)/2-2m and H(P)=sum_{i in P}h_i-m. Choose a triangle of grid
+rows W with smallest column count and opposite triples P_i. The dual
+rows are cyclic cross products. For weights w=(x,y,b-m-x-y) set
+ A_i=max(0,w_i,h_i-m-w_i,H(P_i)-2b+3w_i), d=b-sum A_i.
+In the smooth calculation replace H by 2 ceil((2H-m)/4) at retained
+triples and omit that last constraint at missing triples. For d>=0
+take alpha=A+(j,d-j,0), 0<=j<=d. The six exponents (alpha,alpha-w)
+define one monomial in W X and cof(W) Y. The reduction of the third
+paired variable uses incidence X dot Y = 0. Check det(W) != 0 mod 101.
+The file header stores m,r,column count,type count and both row matrices.
+Each cost record stores a positive truncation k, a line flag and vector v.
+
+For each type choose integral vectors a,b' by the deterministic selector
+(seed 1111, multiply by 16807 modulo 2147483647, reduce modulo 101).
+For a triple use X=v+a t^2, Y=v cross a+(v cross b')t+(a cross b')t^3.
+For a line use X=v cross a+(v cross b')t+(a cross b')t^2, Y=v+a t.
+These pairs satisfy incidence identically. Take the coefficients of
+orders 0 through k-1 in each substituted monomial as rows. The line
+threshold is h_i, the triple threshold H(P), excluding triangle conditions
+already imposed. Smooth jobs use only remaining line rows. The edge table
+multiplies one linear factor at a time by convolution modulo t^k, k<=48.
+
+Arithmetic and inference
+All rows are necessary integral equations after clearing denominators
+that are units at 101. A nonzero minor over F_101 lifts to a nonzero
+integer minor, so modular rank is a lower bound for rational rank.
+No inference from modular rank deficiency to a rational kernel is valid.
+Witnesses over characteristic zero provide the opposite dimension bound.
+For example at order 24 on 511 the target deficits are 14 at character
+0 and 2 at 325, zero elsewhere.
+
+rank.cpp eliminates panels of 128, permuting pivot columns and normalizing
+by modular inverses. higher.sh selects rank512.cpp for nontrivial order-24
+characters on 511. The latter uses 512-row panels and initially selects
+only the upper coefficient range. Row selection cannot invalidate an
+attained minor. A stall below target exits unsuccessfully. For ordinary
+BLAS dot products, even partial sums are nonnegative integers bounded by
+100+512*100^2=5120100 < 2^24, so binary32 is exact. Multiplication by
+an inverse before reduction stays below 2^31. scalar.inc gives the integer
+alternative. No floating point tolerance enters the pivot test.
+
+Ignore shell tracing. Read eight-field numeric records of matrices.txt
+against jobs followed by smoothJobs. Fields are m, r, columns, rank,
+deficit, generated rows, edge count and CPU seconds. Require m,r to agree,
+columns-rank=deficit=target and exactly 3281 records. These checks audit
+the transcript. A new computation also requires the pinned inputs in README.

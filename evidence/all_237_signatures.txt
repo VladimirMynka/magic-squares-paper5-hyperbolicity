@@ -1,0 +1,604 @@
+-- Verbatim excerpts in file order. Namespace openings mark source locations.
+-- See all_237_signatures.txt for every index and auxiliary theorem.
+
+-- Certificates.Wave3_H_EightNineCarlson
+namespace Wave3H
+theorem newtonArithmetic :
+ chains.map area = [1105,2113,2138,291,4,1,2922] ∧
+ costs = [2809,2539,2565,295,5,2922] ∧
+ (List.zipWith Nat.mul costs [4,4,1,1,2,1]).sum = 27184 ∧
+ 3*64+233+71 < 544 ∧ 2*71*233 = 33086
+theorem squeeze (forced extra upper : Nat) (a : forced = 27184)
+    (b : upper ≤ 27184) (h : forced + extra ≤ upper) : extra = 0
+theorem nonsquareTests :
+ disc (0,5) (6,7) = 24 ∧
+ (pairs.map fun p => pairs.map (disc p)) =
+ [[0,24,24,16],[24,0,16,24],[24,16,0,24],[16,24,24,0]] ∧
+ (List.range 5).all (fun n => n*n != 24) = true ∧ 24 < 5*5
+theorem slopeAlternatives (a b c d : Int)
+ (ab : a*b = -1) (ac : a*c = -1) (bd : b*d = -1)
+ (ha : a = 1 ∨ a = -1) :
+ b = -a ∧ c = -a ∧ d = a
+theorem hyperellipticOutputs :
+ hits.length = 48 ∧ (hits.filter (fun v => v[4]! == 15)).length = 36 ∧
+ hits.all lineCheck = true
+namespace Wave3H
+theorem upperArithmetic :
+ (List.range 8191).all (fun n => 67108763 % (n+2) != 0) = true ∧
+ 67108763 < 8192^2 ∧ 24262 + (33086 - 30164) = 27184 ∧
+ 6 * (9 * 9 * 2^100 * 156 * 5^64 * 6^25)^3 < 2^1024 ∧
+ 100 * 67108763^2 < 2^63
+namespace Wave3H
+theorem packedZero (b : Int) (pos : 0 < b) (xs : List Int)
+    (bounds : ∀ x ∈ xs, -b < x ∧ x < b) (h : encode b xs = 0) :
+    ∀ x ∈ xs, x = 0
+namespace Wave3H.Modular
+theorem reciprocal (x : Nat) (hx : x < 2^67) :
+    (x+1) * (2^96 / prime) / 2^96 = x / prime
+theorem capacity :
+    2 * 5903 * (2^26 - 1)^2 < 2^67 ∧
+    2^67 * (2^96 / prime) < 2^160 ∧
+    2^67 / prime < 2^44 ∧ 96 + 44 < 160 ∧
+    30164 + 5901 < 65536 ∧ 24262 + 5902 = 30164 ∧
+    21950155 < prime ∧ 8540692 < prime ∧ 49233849 < prime
+theorem inputs :
+  small A 30165 && small B 30165 && small U 5902 && small V 5902 &&
+  small C 5903 && small D 5903 && degree A 30164 && degree B 30164 &&
+  A >>> (160*30164) == 21950155 && B >>> (160*30164) == 8540692
+theorem bezout : small G 24263 && degree G 24262 &&
+    G >>> (160*24262) == 49233849
+theorem dividesA : reduce (G * C) = A
+theorem dividesB : reduce (G * D) = B
+namespace Wave3H.Modular
+theorem rowBounds :
+  [col0,col1,col2,col3,col4,col5,col6,col7,col8].all validCol = true ∧
+  3 * 25 * 79 * (2^26-1)^2 < 2^67 ∧ 3*78-1 < 256 ∧
+  50*256 ≤ 13000 ∧ 73*256 ≤ 19000
+theorem residualFactors :
+  red (U*C + V*D) = 1 ∧ abscissae.all atSpecial = true ∧
+  small X 5902 = true ∧ small Y 5902 = true ∧
+  small RC 5903 = true ∧ small RD 5903 = true ∧
+  red (C*RC) >>> width = 1 <<< width ∧ red (D*RD) >>> width = 1 <<< width
+theorem firstPair :
+  m0 >>> (stride*72) = 0 ∧ m1 >>> (stride*72) = 0 ∧
+  ordinary m1 u1 v1 = true ∧
+  horner m0 X C RC 72 = 0 ∧ horner m1 X C RC 72 = 0
+theorem secondPair :
+  m2 >>> (stride*72) = 0 ∧ ordinary m2 u2 v2 = true ∧
+  horner m0 Y D RD 72 = 0 ∧ horner m2 Y D RD 72 = 0
+namespace Wave3H.Modular
+theorem pointNormalizations :
+  pointRes m1 = 25383804 ∧ pointRes m2 = 35173898 ∧
+  eval1000 A = 25383804 ∧ eval1000 B = 35173898
+namespace Wave3H.Modular
+theorem affinePart :
+  forced = G ∧ 24263 * (2^26-1)^2 < 2^67 ∧ 2809 < 2^12 ∧
+  33086 - 27184 = 5902
+namespace Wave3H.Modular
+theorem contentAt13 :
+  degree slope13 233 = true ∧
+  (abscissae.zip [12,3,3,12,3,3,12,12,3,0,0,0]).all
+    (fun t => atOrder t.1 t.2 != 0) = true
+namespace Wave3H.Modular
+theorem rowReciprocal (z : Nat) (hz : z < 2^78) :
+    (z+1) * (2^104 / prime) / 2^104 = z / prime
+theorem rowSize :
+    2^78 * (2^104 / prime) < 2^160 ∧ 2^78 / prime < 2^56 ∧
+    2^72 + 240*prime^2 < 2^78 ∧ (prime-2)^3 + 30*prime^2 < 2^78 ∧
+    9 * (prime+9) * prime < 2^67 ∧ prime * 2^42 < 2^80
+theorem tensorBlock0 : checkTensorBlock 0 block0 jet0 = true
+theorem tensorBlock1 : checkTensorBlock 1 block1 jet1 = true
+theorem tensorBlock2 : checkTensorBlock 2 block2 jet2 = true
+theorem tensorBlock3 : checkTensorBlock 3 block3 jet3 = true
+theorem tensorBlock4 : checkTensorBlock 4 block4 jet4 = true
+theorem tensorBlock5 : checkTensorBlock 5 block5 jet5 = true
+theorem tensorBlock6 : checkTensorBlock 6 block6 jet6 = true
+theorem tensorBlock7 : checkTensorBlock 7 block7 jet7 = true
+theorem tensorBlock8 : checkTensorBlock 8 block8 jet8 = true
+theorem tensorBlock9 : checkTensorBlock 9 block9 jet9 = true
+theorem tensorBlock10 : checkTensorBlock 10 block10 jet10 = true
+theorem tensorBlock11 : checkTensorBlock 11 block11 jet11 = true
+theorem tensorBlock12 : checkTensorBlock 12 block12 jet12 = true
+theorem tensorBlock13 : checkTensorBlock 13 block13 jet13 = true
+theorem tensorBlock14 : checkTensorBlock 14 block14 jet14 = true
+theorem tensorBlock15 : checkTensorBlock 15 block15 jet15 = true
+theorem tensorBlock16 : checkTensorBlock 16 block16 jet16 = true
+theorem tensorBlock17 : checkTensorBlock 17 block17 jet17 = true
+theorem tensorBlock18 : checkTensorBlock 18 block18 jet18 = true
+theorem tensorBlock19 : checkTensorBlock 19 block19 jet19 = true
+theorem tensorBlock20 : checkTensorBlock 20 block20 jet20 = true
+theorem tensorBlock21 : checkTensorBlock 21 block21 jet21 = true
+theorem tensorBlock22 : checkTensorBlock 22 block22 jet22 = true
+theorem tensorBlock23 : checkTensorBlock 23 block23 jet23 = true
+theorem tensorBlock24 : checkTensorBlock 24 block24 jet24 = true
+namespace Wave3H.Modular
+theorem radialBounds :
+    25 * 2^24 * 2^13 * 37 * 19 * 2^72 < 2^144 ∧
+    23 + 24 < 48 ∧ 64 + 24 < 90 ∧
+    (List.range 25).all (fun k =>
+      (k + ax k + ay k) % 2 == 0 &&
+      ax k + ay k == 12 + k%2 &&
+      11 ≤ yLimit k && (List.range 12).all (fun j => 11 ≤ xLimit k j)) = true
+theorem radial0 : atOrigin (getTensors 0) = true ∧ checkInfinity (getTensors 0) = true
+theorem radial1 : atOrigin (getTensors 1) = true ∧ checkInfinity (getTensors 1) = true
+theorem radial2 : atOrigin (getTensors 2) = true ∧ checkInfinity (getTensors 2) = true
+theorem radial3 : atOrigin (getTensors 3) = true ∧ checkInfinity (getTensors 3) = true
+theorem radial4 : atOrigin (getTensors 4) = true ∧ checkInfinity (getTensors 4) = true
+theorem radial5 : atOrigin (getTensors 5) = true ∧ checkInfinity (getTensors 5) = true
+theorem radial6 : atOrigin (getTensors 6) = true ∧ checkInfinity (getTensors 6) = true
+theorem radial7 : atOrigin (getTensors 7) = true ∧ checkInfinity (getTensors 7) = true
+theorem radial8 : atOrigin (getTensors 8) = true ∧ checkInfinity (getTensors 8) = true
+namespace Wave3H.Modular
+theorem diagonalBounds :
+    25 * 2^24 * 2^13 * 37 * 19 * 2^72 * 2^64 < 2^220 ∧
+    25 * 2^24 * 2^13 * 37 * 19 * 2^72 * 4^64 < 2^256 ∧
+    2^220 + 2^220 < 2^256
+theorem diagonal0 : checkD (getTensors 0) = true
+theorem diagonal1 : checkD (getTensors 1) = true
+theorem diagonal2 : checkD (getTensors 2) = true
+theorem diagonal3 : checkD (getTensors 3) = true
+theorem diagonal4 : checkD (getTensors 4) = true
+theorem diagonal5 : checkD (getTensors 5) = true
+theorem diagonal6 : checkD (getTensors 6) = true
+theorem diagonal7 : checkD (getTensors 7) = true
+theorem diagonal8 : checkD (getTensors 8) = true
+namespace Wave3H.Modular
+theorem finiteBounds :
+    25 * 2^24 * 2^13 * 37 * 19 * 2^72 * 2^78 < 2^224 - 1 ∧
+    64+24 < 89 ∧ 2 * 2^224 < (2:Nat)^448
+theorem plus0 : checkFinite (getTensors 0) (vdF*(sdF-1)+1) = true
+theorem minus0 : checkFinite (getTensors 0) (vdF*(sdF-1)-1) = true
+theorem plus1 : checkFinite (getTensors 1) (vdF*(sdF-1)+1) = true
+theorem minus1 : checkFinite (getTensors 1) (vdF*(sdF-1)-1) = true
+theorem plus2 : checkFinite (getTensors 2) (vdF*(sdF-1)+1) = true
+theorem minus2 : checkFinite (getTensors 2) (vdF*(sdF-1)-1) = true
+theorem plus3 : checkFinite (getTensors 3) (vdF*(sdF-1)+1) = true
+theorem minus3 : checkFinite (getTensors 3) (vdF*(sdF-1)-1) = true
+theorem plus4 : checkFinite (getTensors 4) (vdF*(sdF-1)+1) = true
+theorem minus4 : checkFinite (getTensors 4) (vdF*(sdF-1)-1) = true
+theorem plus5 : checkFinite (getTensors 5) (vdF*(sdF-1)+1) = true
+theorem minus5 : checkFinite (getTensors 5) (vdF*(sdF-1)-1) = true
+theorem plus6 : checkFinite (getTensors 6) (vdF*(sdF-1)+1) = true
+theorem minus6 : checkFinite (getTensors 6) (vdF*(sdF-1)-1) = true
+theorem plus7 : checkFinite (getTensors 7) (vdF*(sdF-1)+1) = true
+theorem minus7 : checkFinite (getTensors 7) (vdF*(sdF-1)-1) = true
+theorem plus8 : checkFinite (getTensors 8) (vdF*(sdF-1)+1) = true
+theorem minus8 : checkFinite (getTensors 8) (vdF*(sdF-1)-1) = true
+namespace Wave3H.Modular
+theorem lineBounds :
+    25 * 2^24 * 2^13 * 37 * 19 * 2^72 * 2^64 * 2^30 < 2^256 ∧
+    25 * 2^13 * 37 * 19 * 2^72 * 3^64 * 4^24 * 512 < 2^310
+theorem rank0 : rankCheck (getTensors 0) 0 = true
+theorem rank1 : rankCheck (getTensors 1) 1 = true
+theorem rank2 : rankCheck (getTensors 2) 2 = true
+theorem rank3 : rankCheck (getTensors 3) 3 = true
+theorem rank4 : rankCheck (getTensors 4) 4 = true
+theorem rank5 : rankCheck (getTensors 5) 5 = true
+theorem rank6 : rankCheck (getTensors 6) 6 = true
+theorem rank7 : rankCheck (getTensors 7) 7 = true
+theorem rank8 : rankCheck (getTensors 8) 8 = true
+theorem symmetry0 :
+    (swapCheck (getTensors 0) && axisCheck (getTensors 0) && tangentCheck (getTensors 0)) = true
+theorem moving0 : emCheck (getTensors 0) = true
+theorem symmetry1 :
+    (swapCheck (getTensors 1) && axisCheck (getTensors 1) && tangentCheck (getTensors 1)) = true
+theorem moving1 : emCheck (getTensors 1) = true
+theorem symmetry2 :
+    (swapCheck (getTensors 2) && axisCheck (getTensors 2) && tangentCheck (getTensors 2)) = true
+theorem moving2 : emCheck (getTensors 2) = true
+theorem symmetry3 :
+    (swapCheck (getTensors 3) && axisCheck (getTensors 3) && tangentCheck (getTensors 3)) = true
+theorem moving3 : emCheck (getTensors 3) = true
+theorem symmetry4 :
+    (swapCheck (getTensors 4) && axisCheck (getTensors 4) && tangentCheck (getTensors 4)) = true
+theorem moving4 : emCheck (getTensors 4) = true
+theorem symmetry5 :
+    (swapCheck (getTensors 5) && axisCheck (getTensors 5) && tangentCheck (getTensors 5)) = true
+theorem moving5 : emCheck (getTensors 5) = true
+theorem symmetry6 :
+    (swapCheck (getTensors 6) && axisCheck (getTensors 6) && tangentCheck (getTensors 6)) = true
+theorem moving6 : emCheck (getTensors 6) = true
+theorem symmetry7 :
+    (swapCheck (getTensors 7) && axisCheck (getTensors 7) && tangentCheck (getTensors 7)) = true
+theorem moving7 : emCheck (getTensors 7) = true
+theorem symmetry8 :
+    (swapCheck (getTensors 8) && axisCheck (getTensors 8) && tangentCheck (getTensors 8)) = true
+theorem moving8 : emCheck (getTensors 8) = true
+
+-- Certificates.Wave4_L_Core
+namespace Wave4L
+theorem first : minor 0 = A ++ [0]
+theorem second : minor 4 = B ++ [0]
+theorem coprime : residues (pack A * pack U + pack B * pack V) 0 188 =
+    1 :: List.replicate 187 0 ∧ A.length = 95 ∧ A[94]! ≠ 0 ∧
+    B.length = 95 ∧ B[94]! ≠ 0 ∧ U.length = 94 ∧ V.length = 94 ∧
+    (A ++ B ++ U ++ V).all (· < p) = true
+theorem capacity : 24 * 25^3 * 24 * p^4 < 2^192 ∧
+    2 * 95 * p^2 < 2^192
+namespace Wave4L
+theorem tangent (s r D : Int) (h : 2*s+r ≥ D) (h' : 4*s-2*r ≥ D) :
+    8*s ≥ 3*D
+theorem budgets :
+    2*78*24 = 9*(12^2+12^2)+18^2+828 ∧
+    2*310*94 = 9*(47^2+47^2)+72^2+13334 ∧
+    24*828 = 19872 ∧ 2*13334 = 26668 ∧
+    11^2 < 3*49 ∧ 25^2 - 3*205 = 10 ∧
+    2*128 = 256
+theorem ceiling (N g d e : Nat) (hg : 2 ≤ g) (he : e ≤ 4*(g-1))
+    (hN : 2*N = e*d) (h : d ≤ 13334 ∨ e*d ≤ 19872*(2*g-2)) :
+    N ≤ 13334*(2*g-2)
+namespace Wave4L
+theorem independent : fullRank = true
+namespace Wave4L.Frame
+namespace Wave4L.Pencil
+theorem field (u v : Int) :
+  u*(1-u^2-3*v^2) + u*(3*u^2*v^2) = f u*g v
+theorem tangentMap (u v a b : Int) :
+  a*f v*g u-b*f u*g v =
+  (-b)*(u*(1-u^2-3*v^2))+a*(v*(1-v^2-3*u^2))+(u*b-v*a)*(-3*u^2*v^2)
+theorem critical (x : Int) :
+    27*(f x)^2-4=(3*x^2-1)^2*(3*x^2-4)
+theorem split (x y : Int) :
+    f x - f y = (x-y)*(x^2+x*y+y^2-1) ∧ f (-y) = -f y
+theorem conicCounts :
+    ([511,383,510,495].map fun m => (secants m 1,secants m (-1))) =
+      [(3,3),(3,3),(2,3),(2,2)] ∧
+    4*2-2 = 6 ∧ 2*2^2*2 = 16 ∧
+    2*(5-1) = 8*(6/2-2) ∧ 2*(1-1) = 4*(4/2-2) ∧
+    2*(1025-1) = 128*(32/2) ∧ 2*(2305-1) = 256*(36/2)
+theorem poleSmooth (k a b : Nat) (hk : k ≥ 2) (h : 2*a+b ≥ 2) :
+    k*a+(k-1)*b ≥ k
+theorem poleNode (j k r s i : Nat) (hj : 1 ≤ j) (hk : 1 ≤ k)
+    (hi : i ≤ 4) (h : 2 ≤ r+s)
+    (ha : 2 ≤ 2*r+i) (hb : 2 ≤ 2*s+(4-i)) :
+    j+k ≤ j*r+k*s+(j-1)*i+(k-1)*(4-i)
+theorem orbitBudget :
+    78 - 4*4 = 62 ∧
+    2*62*24 = 4*(2*8^2)+5*(2*12^2)+18^2+6^2+664 ∧
+    664*24 = 8*1992 ∧ 1992*2 = 3984
+theorem sharpen (N g d e v D r B : Nat)
+    (hg : 2 ≤ g) (he : e ≤ 4*(g-1)) (hN : 2*N = e*d)
+    (h : d ≤ 310 ∨ (4*d ≤ v*D*(r*B) ∧ v*D ≤ 664 ∧ e*(r*B) ≤ 24*(2*g-2))) :
+    N ≤ 1992*(2*g-2)
+theorem deletion1992 (N g h s : Nat) (hr : 2*h+2 = 4*g+s) (hh : h ≥ 2)
+    (ht : 2*N ≤ 1992*(2*h-2)) : N + 3984 ≤ 996*(4*g+s)
+namespace Wave4L.Cubic
+theorem graphs (b t : Int) :
+  ((3+2*b)*(-b)-2-b = -2*(b+1)^2) ∧
+  (t^2*(t+b)-((3+2*b)*t-2-b) = (t-1)^2*(t+b+2)) ∧
+  (t^2*((3*t-2)-t*(2*t-1)) = -2*t^2*(t-1)^2)
+theorem stronger (s r M D A : Int) (h1 : 2*s+r ≥ D)
+    (h2 : 3*(s-r)+M-r ≥ A-3*r) (h3 : A ≥ M+D) : 5*s ≥ 2*D
+namespace Wave4L.Jets
+theorem jetEight :
+    evalRR 2 32 256 4 1602 1 = 763100047174552992 ∧
+    evalRR 2 32 256 10 228 10 = 2890134857865154560 ∧
+    2*1602 > 2*4*(2+1) ∧ 2*228 > 2*10*(2+10) ∧
+    4^2*1603^(2*4+2) < 2^256 ∧ 10^2*229^(2*10+2) < 2^256
+theorem jetNine :
+    evalRR 3 64 768 2 159 1 = 24655104 ∧
+    evalRR 3 64 768 6 285 50 = 43343875481454048 ∧
+    3*159 > 2*2*(3+1) ∧ 3*285 > 2*6*(3+50) ∧
+    2^2*160^(2*2+2) < 2^256 ∧ 6^2*286^(2*6+2) < 2^256 ∧
+    2*285 < 50*12
+namespace Wave4L.Nodes
+theorem orb8 : bounds 2 32 256 96 1200 100 = 111491232 ∧
+  2*1200 > 2*(2+100) ∧ 1200 = 12*100 ∧ 12 = 2*6 ∧
+  bounds 2 32 256 96 22 0 = 736 ∧
+  bounds 2 32 256 96 24 0 = 4000 ∧ bounds 2 32 256 96 34 1 = 2800 ∧
+  128-(256-3*96/2:Int) = 16 ∧ 128-(256-3*80/2:Int) = -8 ∧
+  128-(256-3*64/2:Int) = -32
+theorem orb9 : bounds 3 64 768 256 47 0 - 256*(loss 47:Int) = 8448 ∧
+  bounds 3 64 768 256 63 1 - 256*(loss 63:Int) = 20736 ∧
+  bounds 3 64 768 256 840 50 - 256*(loss 840:Int) = 1926192 ∧
+  576-(768-3*256/2:Int) = 192
+theorem sumLoss (q : Int) :
+  6*((6*q+1)*9*q^2-2*q*(6*q+1)^2) + 12*(6*q+1)*(2*q)*(2*q+1) -
+  3*(2*q)*(2*q+1)*(4*q+1) = 6*(22*q^3+11*q^2+q)
+theorem grow (i : Int) :
+  let m := 48*i
+  let t := 3*(i-1)
+  (m+1)*(112+32*m*(m-7)+32*(t^2+(1-m)*3*t)) -
+    256*(22*(8*i)^3+11*(8*i)^2+8*i) =
+  5632*i^3+13600*i^2+6112*i+112
+namespace Wave4L.Nodes
+theorem partialBound :
+    bounds 2 32 256 96 6000 1 - 26*(22*1000^3+11*1000^2+1000) =
+      545910080 ∧
+    2*6000 > 2*(2+1) ∧ 6000 = 6*1000 ∧ 6000 = 2*3000 ∧
+    26*22 < 576 ∧ 576 < 27*22 ∧ 16 ≤ 26
+namespace Wave4L.Nodes
+theorem contactWeight (e r j : Int) :
+    2*e*(r-1)-e*(r*j-2) = e*r*(2-j)
+namespace Wave4L.Nodes
+theorem cap :
+    bounds 2 32 256 96 4800 384 = 21833104416 ∧
+    capped = 214920120 ∧
+    21833104416-96*capped = 1200772896 ∧
+    4800*2 > 2*(2+384) ∧ 4800-2*2040 = 720 ∧
+    4800 = 24*200 ∧ 384 = 24*16 ∧ 2040 = 24*85 ∧
+    2040 ≤ 4800/2 ∧ 85 < 6*16
+namespace Wave4L.Filtration
+theorem starCounts :
+  stars 383 = [3,1,3,2,3,2,2,2] ∧
+  stars 510 = [1,2,1,3,2,2,2,2] ∧
+  stars 495 = [2,1,2,1,1,2,1,2]
+theorem slack (t m h j : Int) :
+  10*(4*h-2*m+h+j)-4*t*(3*h-m)-5*(7-2*t)*(2*h+j-m) =
+    (5-2*t)*(3*m-4*h-5*j)
+theorem areaIdentities (x z : Int) :
+    2*(3-4*x)*z-5*z^2 = z*(2*(3-4*x)-5*z) ∧
+    2*(3-4*x)*(1-x)-5*(1-x)^2 = 1-4*x+3*x^2 ∧
+    5*(1-x)-(3-4*x) = 2-x ∧
+    10*(3-4*x)*(3-4*x)-5*(3-4*x)^2 = 5*(3-4*x)^2
+theorem primitives (x h : Int) :
+    ((x+h)*(1-x-h)^2-x*(1-x)^2) =
+      h*(1-4*x+3*x^2)+h^2*(3*x-2+h) ∧
+    (3-4*x)^3-(3-4*(x+h))^3 =
+      12*h*(3-4*x)^2 + h^2*(64*h-48*(3-4*x))
+theorem leading :
+    3*4 = 4*3 ∧ 3*2-4 = 2 ∧
+    100*12*2 = 2400 ∧ 20*8*15 = 2400 ∧ 2+15 = 17 ∧
+    2^7 = 128 ∧ 128 = 64*2 ∧
+    units 383 = 65 ∧ units 510 = 39 ∧ units 495 = 32 ∧
+    64 * units 383 * 15 = 26 * 2400 ∧
+    64 * units 510 * 25 = 26 * 2400 ∧
+    64 * units 495 * 75 = 64 * 2400 ∧
+    26*6 < 16*15 ∧ 16*15 = 26*6 + 14*6 ∧
+    2*96*11*15 > 14*216
+namespace Wave4L.Reflexive
+theorem dataBounds :
+    checkData B 7 f = true ∧ checkData B 7 g = true ∧ checkData C 4 h = true ∧
+    poly.length = 43 ∧
+    (poly.all fun (u,i,j) => u.natAbs ≤ 792 && i+j ≤ 12 && (j < 12 || (i == 0 && u == 1))) = true ∧
+    (poly.filter fun t => t.2.2 == 12) = [(1,0,12)] ∧
+    107 * 296 * 128^11 < 2^96 ∧ 4+7 < 12 ∧
+    24*(32*(24*107*296*8^11)^2)^4 + 24^8*2^52*43*792 < 2^640 ∧
+    8*11 < 89 ∧ 52+12 < 89
+theorem localA : (locA.all fun (i,j,k) => checkAt false i j k) = true
+theorem localC : (locC.all fun (i,j,k) => checkAt true i j k) = true
+theorem interpolation :
+    ((List.range 5).all fun i => (List.range 5).all fun j =>
+       lin interp[i]! ((List.range 5).map fun (t : Nat) => (t:Int)^j) ==
+         (if i == j then 24 else 0)) = true
+theorem resultant : resultCheck = true
+theorem tangent :
+    ((List.range 101).all fun y => tangentCheck y) = true ∧
+    a.length = 51 ∧ b.length = 11 ∧ 50+12 < 101 ∧
+    10+7+4*(11+1) < 101 ∧
+    ((List.range 9).all fun i => 101 % (i+2) != 0) = true ∧ 11^2 > 101
+theorem principal :
+    initial73 2 f = 576*S^6 ∧ initial73 2 g = 0 ∧
+    initial73 3 f = 4096*S^6 ∧ initial73 3 g = (S-2048)*S^6 ∧
+    107*296*256^11 < 2^104 ∧ 576*2048 < 2^96
+namespace Wave4L.Contact
+theorem costs :
+    profile 14 1 = 843 ∧ profile 12 0 = 613 ∧ profile 10 6 = 637 ∧
+    2*65*41+41^2 = 7011 ∧ 2*107*41 = 8774 ∧
+    3*843+4*613+637+9+16 = 5643 ∧ 4800+7011-6168 = 5643 ∧
+    3*22-1 = 65 ∧ 3*14-1 = 41 ∧ 3*36-1 = 107 ∧
+    2*34*14-14^2-(3*14^2+4*12^2+6^2)/2 = 156 ∧ 4*34-2 = 134 ∧
+    156*14 = 2*1092 ∧ 1092 = 2*546 ∧ 8*134 ≤ 1092
+theorem extra (q c : Int) (hq : 0 ≤ q) (hb : q ≤ 41) (hc : 0 ≤ c) :
+    164*c+(max 0 (q-2*c))^2 ≥ q^2
+theorem capacities :
+    ((List.range 255).all fun i => 65537 % (i+2) != 0) = true ∧
+    257^2 > 65537 ∧ 8774 < 65537 ∧
+    10^36 < 2^127 ∧ 2569*2*65537^2 < 2^63 ∧
+    2569*2^191*8^36 < 2^320 ∧
+    6*72*36*(2569*2^191*8^36)^3 < 2^1024
+namespace Wave4L.Refinements
+theorem restricted (d e N : Nat) (hd : d + (3*843+4*613+637) ≤ 7011)
+    (he : e ≤ 8) (hN : 2*N = e*d) : d ≤ 1393 ∧ N ≤ 5572
+theorem projection (H e s d N b t : Nat) (he : 1 ≤ e)
+    (heb : e ≤ 2*H) (hs : 1 ≤ s) (hsb : s ≤ 4)
+    (hN : 2*N = e*d) (hu : e*s*b ≤ 24*H)
+    (ht : t ≤ 1 ∨ t+5 ≤ b) (hi : 4*d ≤ 664*t*s) :
+    N+415 ≤ 1992*H
+theorem genusTwo (n : Nat) (hn : n+415 ≤ 1992*2) :
+    n ≤ 3569 ∧ (n%2 = 0 → n ≤ 3568)
+namespace Wave4L.Refinements
+theorem surfaceProjection (H e s d N b : Nat)
+    (hN : 2*N = e*d) (hu : e*s*b ≤ 24*H)
+    (hi : 4*d ≤ 659*b*s) : N ≤ 1977*H
+theorem newWindow : 664-5 = 659 ∧ 1977*2 = 3954 ∧ 310 ≤ 1977 ∧
+    8-5 = 3 ∧ 7-4 = 3
+namespace Wave4L.Special
+theorem centres : det4 % (p:Int) ≠ 0 ∧ coeff.length = 5 ∧
+    (coeff.zipIdx.all fun (w,i) =>
+      w.length == 9 && w.all (· < p) &&
+      (List.range 5).all (fun k => w[k+4]! == (if i == k then 1 else 0)) &&
+      block.all (fun r => dot (w.map Int.ofNat) r % p == 0)) = true
+theorem projA : check4 0 = rA ++ [0]
+theorem projB : check4 1 = rB ++ [0]
+theorem projBez : residues (pack rA * pack rU + pack rB * pack rV) 0 188 =
+    1 :: List.replicate 187 0 ∧ rA.length = 95 ∧ rA[94]! ≠ 0 ∧
+    rB.length = 95 ∧ rB[94]! ≠ 0 ∧ rU.length = 94 ∧ rV.length = 94 ∧
+    (rA ++ rB ++ rU ++ rV).all (· < p) = true
+theorem costs :
+    ((List.range 5).all fun c => charge c ≥ 212) = true ∧
+    48*5 ≥ 212 ∧ 2*10^2+8 = 208 ∧ 208+4 = 212 ∧
+    62-2*5 = 52 ∧ 2*52*24 = 4*128+4*200+212+324+36+612 ∧
+    612*24 = 8*1836 ∧ 1836*2 = 3672 ∧ 8-4 = 4 ∧
+    11*40^22 < 2^128
+theorem degree (N H d e s r b : Nat)
+    (he : e ≤ 2*H) (hs : s ≤ 4) (hN : 2*N = e*d)
+    (hc : d ≤ 310 ∨ 4*d ≤ 664*s ∨ (4*d ≤ 612*r*b ∧ e*(r*b) ≤ 24*H)) :
+    N ≤ 1836*H
+theorem deletion (N g h s : Nat) (hr : 2*h+2 = 4*g+s) (hh : h ≥ 2)
+    (ht : 2*N ≤ 1836*(2*h-2)) : N + 3672 ≤ 918*(4*g+s)
+theorem simpleBound (N e d r b t a : Nat) (he : e ≤ 8) (hN : 2*N = e*d)
+    (hs : 4*d ≤ 664*4 ∨ d ≤ 310 ∨ (4*d ≤ 612*r*b ∧ e*(r*b) ≤ a*t)) :
+    N ≤ 2656 ∨ 8*N ≤ 612*a*t
+theorem simpleConstants : 612*10 = 8*765 ∧ 612*8 = 8*612 ∧
+    24-2*4 = 16 ∧ 24-2*2 = 20 ∧ 24*2 = 48
+namespace Wave4L.OrderBound
+theorem angular (j l : Nat) (hl : l ≤ j) (h : 24 ≤ j+2*l) :
+    24 ≤ j+l+2*4
+theorem budgets : 612*4 = 8*306 ∧ 612*8 = 8*612 ∧ 612*10 = 8*765 ∧
+    24*2 = 48 ∧ 8*2 = 16 ∧ 10*2 = 20
+namespace Wave4L.Jets
+theorem moment (u v q : Int) :
+    (q+1)*(2*u*v-(3*u+v)*q+q*(2*q+1)) -
+    q*(2*u*v-(3*u+v)*(q-1)+(q-1)*(2*(q-1)+1)) =
+    2*(u-q)*(v-3*q)
+theorem invariantNine :
+    certifyInv 3 64 768 256 16 1 9 (-317520) 1292 13232 = true ∧
+    certifyInv 3 64 768 256 43 9 23 (-12152400) 47830 92080 = true ∧
+    certifyInv 3 64 768 256 87 22 46 (-182732400) 716732 750992 = true ∧
+    certifyInv 3 64 768 256 325 93 175 (-33039291712) 129105471 11708864 = true ∧
+    93*7 > 2*325 ∧ 22*8 > 2*87 ∧ 9*10 > 2*43
+theorem invariantA :
+    certifyInv 2 32 256 96 205 1 111 (-1997664448) 20809593 56480 = true ∧
+    certifyInv 2 32 256 96 1000 7 540 (-1045043528560) 11339155676 43515416336 = true
+theorem lowOrder :
+    certify3 96 74 27 (-10770877520) 112448745 24202000 = true ∧
+    certify3 80 116 42 (-173007123008) 2167396509 384597712 = true ∧
+    certify3 64 236 85 (-16805100346496) 262602824954 1480450560 = true ∧
+    3*237^6 < 2^128 ∧ 9*237^8 < 2^256
+
+-- Certificates.Wave5_O_NineNineGenus2
+namespace Wave5O
+theorem hurwitz (e h b : Nat) (he : e = 1 ∨ e = 2 ∨ e = 4)
+    (hu : 4 + 4*e = e*(4*h+b)) (triv : e = 1 → b = 0) (monodromy : b ≠ 1) :
+    (e = 1 ∧ h = 2 ∧ b = 0) ∨ (e = 2 ∧ h = 0 ∧ b = 6) ∨
+    (e = 2 ∧ h = 1 ∧ b = 2) ∨ (e = 4 ∧ h = 0 ∧ b = 5)
+theorem inertia (a b c : Nat) (hab : a ≥ b) (hbc : b ≥ c)
+    (sum : a+b+c = 5) (par : a%2 = b%2 ∧ b%2 = c%2) :
+    a = 3 ∧ b = 1 ∧ c = 1
+theorem evenSupport (ab ac : Nat)
+    (ha : ab+ac ≤ 3)
+    (largeB : ac ≥ 3) (largeC : ab ≥ 3) : False
+theorem parallelRows (d a b c x y z : Nat)
+    (ha : a ≥ 3) (hb : b ≥ 1) (hc : c ≥ 1)
+    (sum : a+b+c ≤ d) (ea : d = a+4*x) (eb : d = b+4*y)
+    (ec : d = c+4*z) (pos : x > 0) : d ≥ 9
+theorem rowFive (k base pencil : Nat) (h : 2*k+1 = base + 2*pencil)
+    (evenBase : base % 2 = 0) : False
+theorem ellipticRows (base pencil antiBase antiPencil : Nat)
+    (h : 5 = base + 2*pencil) (ha : 4 = antiBase + 2*antiPencil)
+    (p : pencil ≥ 2) (q : antiPencil ≥ 2) :
+    base = 1 ∧ pencil = 2 ∧ antiBase = 0 ∧ antiPencil = 2
+theorem polygon (c : Nat) (hc : c < 5) :
+    (8-c)*(20-2*c) + 4*(12-c) = 2*(10-c)^2+8 ∧
+    212 ≤ 48*c + 2*(10-c)^2+8 + (2-c)^2
+theorem content (c : Nat) :
+    128 ≤ 48*c + 2*(8-c)^2 ∧ 200 ≤ 48*c + 2*(10-c)^2 ∧
+    288 ≤ 48*c + 2*(12-c)^2 ∧ 324 ≤ 48*c + (18-c)^2 ∧
+    36 ≤ 48*c + (6-c)^2 ∧ (5 ≤ c → 212 ≤ 48*c)
+theorem costs :
+    2*52*24 = 4*128+4*200+212+324+36+612 ∧
+    2*62*24 = 4*128+5*288+324+36+664
+theorem orbit (N d e s r b H : Nat) (he : e ≤ 2*H) (hs : s ≤ 8)
+    (hd : 2*N = e*d)
+    (cases : d ≤ 310 ∨ 8*d ≤ 664*s ∨ (8*d ≤ 612*r*b ∧ e*(r*b) ≤ 24*H)) :
+    N ≤ 918*H
+theorem truncations :
+    jets 16 1 9 4 = 7120 ∧ jets 26 2 16 3 = 11040 ∧
+    jets 43 9 24 12 = 18592 ∧ jets 44 9 24 11 = 52704 ∧
+    jets 87 22 48 25 = 234032
+theorem kill (N : Nat) :
+    (N ≥ 33 → 2*16 < N) ∧ (N ≥ 27 → 2*26 < 2*N) ∧
+    (N ≥ 10 → 2*43 < 9*N ∧ 2*44 < 9*N) ∧
+    (N ≥ 8 → 2*87 < 22*N)
+
+-- Certificates.Wave5_P_EightNineODE
+namespace Wave5P
+theorem indexRange (m k w b j : Nat) (hb : b ≤ m) :
+    (j ≤ k ∧ j ≤ w ∧ j ≤ b ∧ b+2*j ≤ m ∧ m ≤ w+b+j) ↔
+    (m-w-b ≤ j ∧ j ≤ min (min k w) (min b ((m-b)/2)))
+theorem original : checkInv 205 58 (-2044380208) 21300173 436400 = true
+theorem smaller : checkInv 176 55 (-1112516160) 11590827 203232 = true
+theorem early : checkInv 172 57 (-1014616272) 10571805 277008 = true
+theorem thirdA : checkGG 70 96 (-7700821856) 80229624 1222048 = true
+theorem thirdB : checkGG 109 80 (-117058830976) 1465502258 181349664 = true
+theorem thirdC : checkGG 216 64 (-9398677543408) 146879930789 1638027088 = true
+theorem valuation (j q a l : Int) (hj : 1 ≤ j) (hq : 1 ≤ q)
+    (hl : 0 ≤ l) (ha : l ≤ a) (he : 24 ≤ a + 2*l) :
+    2*(16*j - 24 + 8*min j q) ≤ (a+24)*j - 48 + 2*l*q
+theorem crossing (j q : Int) (hj : 1 ≤ j) (hq : 1 ≤ q) :
+    32*j - 48 + 8*min (2*j) q =
+      2*(16*j - 24 + 4*min (2*j) q) ∧
+    (16*j - 24 + 4*min (2*j) q ≥ -4) ∧
+    (16*j - 24 + 4*min (2*j) q < 0 ↔ j = 1 ∧ q = 1)
+theorem transfer (N d e b A : Int) (he : 0 < e) (hd : e*d = 2*N)
+    (h : 4*d ≤ 612*b) (ha : e*b ≤ A) : 2*N ≤ 153*A
+theorem wronskian (a b u v x y : Int) :
+    (a*x^4)*(v*x^5+4*b*x^3*y) - (b*x^4)*(u*x^5+4*a*x^3*y) =
+      (a*v-b*u)*x^9
+theorem principal (a b u v c e p q r : Int) :
+    a*p^4 * (v*q*p^4 + 4*b*p^3*r + p*(2*v*p^3*q+e*p^4)) -
+    b*p^4 * (u*q*p^4 + 4*a*p^3*r + p*(2*u*p^3*q+c*p^4)) =
+    3*(a*v-b*u)*p^8*q + (a*e-b*c)*p^9
+theorem pole (m d k : Nat) (h : m = 4*d + 9*k) :
+    2*(2*d+4*k)+k = m
+
+-- Certificates.Wave6_Q_NineNineGenus2Tight
+namespace Wave6Q
+theorem edge (a b k : Nat) (ha : a % 2 = 0) (hb : b % 2 = 0)
+    (degree : 10 = a+b+4*k) : a % 4 = 2 ∨ b % 4 = 2
+theorem adjacent (m d : Nat) (degree : 10 = m+2*d)
+    (fibre : 4 ≤ d) : (m = 0 ∧ d = 5) ∨ (m = 2 ∧ d = 4)
+theorem doubleInside (N b a : Nat) (parity : N % 4 = 0)
+    (branch : b = 2 ∨ b = 6) (degree : N = b+2*a) : a % 2 = 1
+theorem paritySupport (d a : Nat) (small : a ≤ 3) (evenCount : d % 2 = 1 → a = 9) :
+    d % 2 = 0
+theorem outside (ab ac bc : Nat) (ha : ab+ac ≤ 3)
+    (hb : ab+bc ≤ 3) (hc : ac+bc ≤ 3) : ab+ac+bc+5 ≤ 9
+theorem seven (a d : Nat) (degree : 7 = a+2*d) (gon : d ≥ 2) :
+    (a = 3 ∧ d = 2) ∨ (a = 1 ∧ d = 3)
+theorem eight (a d : Nat) (degree : 8 = a+2*d) (gon : d ≥ 2) :
+    (a = 4 ∧ d = 2) ∨ (a = 2 ∧ d = 3) ∨ (a = 0 ∧ d = 4)
+theorem charges :
+    2*52*24 = 4*128+4*200+212+324+36+1+611 ∧ 611*24 = 8*1833
+theorem orbit (N d e s r b H : Nat) (he : e ≤ 2*H) (hs : s ≤ 8)
+    (hd : 2*N = e*d)
+    (cases : d ≤ 310 ∨ 8*d ≤ 664*s ∨ (8*d ≤ 611*r*b ∧ e*(r*b) ≤ 24*H)) :
+    2*N ≤ 1833*H
+theorem rationalWindow (N e : Nat) (low : 10 ≤ N) (par : N % 2 = 0)
+    (up : 2*N ≤ 1833*2) (covers : e = 1 ∨ e = 2 ∨ e = 4)
+    (ten : N = 10 → e = 1) (bir : e = 1 → N ≠ 10)
+    (dbl : e = 2 → N % 4 ≠ 0) (four : e = 4 → N ≥ 18) :
+    12 ≤ N ∧ N ≤ 1832 ∧ (N = 12 → e = 1) ∧ (e = 2 → N ≥ 14)
+theorem oddParts {K : Type} [Field K] (x y c d k : K) (h : x ≠ y) (hk : k ≠ 0)
+    (hx : d = k*x*c) (hy : d = k*y*c) : c = 0 ∧ d = 0
+theorem progression {K : Type} [CommRing K] (f h : K) :
+    (h*(f^2+2*f-1))^2 - (h*(f^2+1))^2 = 4*h^2*f*(f^2-1) ∧
+    (h*(f^2+1))^2 - (h*(f^2-2*f-1))^2 = 4*h^2*f*(f^2-1)
+theorem localUnits {K : Type} [CommRing K] (t : K) :
+    (1-t^2)^2 - (1+t^2)^3 = -t^2*(5+2*t^2+t^4) ∧
+    (1-t^2) - (1+t^2)^2 = -t^2*(3+t^2)
+
+-- Certificates.Wave6_R_EightNineJetsBounds
+namespace Wave6R
+theorem interval (m k w B c b : Nat) :
+    (b ≤ k ∧ 3*b+5*c ≤ m ∧ b+c ≤ w ∧ b+c ≤ B ∧
+     B+2*b+3*c ≤ m ∧ m ≤ w+B+b+2*c) ↔
+    (5*c ≤ m ∧ c ≤ w ∧ c ≤ B ∧ B+3*c ≤ m ∧
+     m-(w+B+2*c) ≤ b ∧ b ≤ upper m k w B c)
+theorem transfer (N d e B A : Int) (he : 0 < e) (hd : e*d = 2*N)
+    (h : 8*d ≤ 612*B) (ha : e*B ≤ A) : 4*N ≤ 153*A
+theorem exceptionBound (N d e s : Nat) (hd : e*d = 2*N)
+    (h : 8*d ≤ 664*s) (hs : e*s ≤ 32) : N ≤ 1328
+theorem twistDrop (r j t : Int) (ht : t+2 < r-1+2*j) :
+    (t+1-2*j)^2+2*(t+1-2*j)*(2-r) <
+    (t-2*j)^2+2*(t-2*j)*(2-r)
+theorem cubic (r l : Int) :
+    (r-l)^2-(r-2*l)^2 = l*(2*r-3*l)
+theorem envelope (r a : Int) (ha : 0 ≤ a) (h : 3*a ≤ 2*r) (hu : 2*r < 3*a+3) :
+    27*a*(a+1)*(2*r-2*a-1) ≤ 8*r^3
+theorem earlyA : check 96 40 1 13 8 (-8945520) 94015 79920 = true
+theorem earlyB : check 80 56 1 18 11 (-34886176) 439461 270704 = true
+theorem chunk0 : block 0 = 47850
+theorem chunk1 : block 1 = 390138
+theorem chunk2 : block 2 = 980122
+theorem chunk3 : block 3 = 1230186
+theorem chunk4 : block 4 = 730505
+theorem chunk5 : block 5 = 112123
+theorem chunk6 : block 6 = 515
+theorem chunk7 : block 7 = 0
+theorem chunk8 : block 8 = 0
+theorem chunk9 : block 9 = 0
+theorem chunk10 : block 10 = 0
+theorem earlyC : euler 87 1 29 17 + 64 * ((block 0 + block 1 + block 2 + block 3 + block 4 + block 5 + block 6 + block 7 + block 8 + block 9 + block 10 : Nat) : Int) = 390576
+theorem second : check 96 175 1 55 0 (-1087683520) 11330637 57632 = true

@@ -1,4 +1,4 @@
-let s=require('fs').readFileSync('OpenProblems/Wave3_H_EightNineCarlson.lean','utf8')
+let s=require('fs').readFileSync(require('path').resolve(__dirname,'../lean/hyperbolicity-jets-cert/Certificates/Wave3_H_EightNineCarlson.lean'),'utf8')
 let B=Array.from({length:25},(_,k)=>JSON.parse(s.split('def block'+k+' : List (List Nat) := ')[1].split(']]')[0].replace(/0x[0-9a-f]+/gi,a=>'"'+a+'"')+']]').map(R=>R.map((a,j)=>{let l=[];for(let i=2;i<a.length;i+=20)l.unshift((BigInt("0x"+a.slice(i,i+20))-(67108763n<<42n)));return l})))
 let ar=(n,f)=>Array.from({length:n},(_,i)=>f(i))
 let C=[[1n]]

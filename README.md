@@ -4,6 +4,47 @@
 
 [Vladimir Mynka](https://orcid.org/0009-0007-0538-3716) · [Paper 5 on aiXiv](https://aixiv.online/abs/2612.04760) · [Interactive workbench](https://magic-squares.mynka.tech/en/lean) · [Umbrella archive](https://github.com/VladimirMynka/magic-squares-lean)
 
+## Short manuscript and verification guide
+
+Start with the [theorem map](evidence/VERIFICATION_MAP.md) and
+[Lean statement digest](evidence/lean_theorem_statements.txt). The
+[complete transcript](evidence/all_237_signatures.txt) includes all
+indexed cases and auxiliary statements. Recreate both directly from the
+six files with `python3 scripts/extract_statements.py`. The excerpts omit
+proof bodies and literal tables. Only the original Lean modules compile.
+
+The [extended monograph](evidence/full_extended_monograph.tex) preserves
+the complete pre-revision source including the independent studies in
+§§5–7. [Appendices B–N](evidence/supplement/appendices-B-N.tex) retain
+their original numbering, references and listings. Appendix references
+in the archival instructions below use that edition. See the
+[rank methodology](evidence/rank_jobs_methodology.txt) for job coverage,
+construction of rational constraints and exact elimination modulo 101.
+
+### Reflection on all nine tensors
+
+Run `node scripts/reflection.js` from the repository root. This is the
+original BigInt calculation with a module-relative input path. It reads
+the 25 tensor blocks directly from Wave3_H, restores the cubic factors,
+changes both coordinate frames and collects the Laurent difference.
+Each row must contain its zero-based index and a zero count. No network
+access, separate JSON or archival Lean module is needed for this test.
+
+For checked output run [verify_reflection_invariance.py](scripts/verify_reflection_invariance.py)
+with Node.js and the project package `magic_squares_logging` on PYTHONPATH.
+The wrapper checks all nine rows and logs in the working directory.
+Use a fresh scratch directory to avoid changing the recorded evidence.
+
+```bash
+repo="$PWD"
+(cd "$(mktemp -d)" && python3 "$repo/scripts/verify_reflection_invariance.py")
+```
+
+See the [recorded report](evidence/reports/runs/reflection/report.md).
+The three archival excerpts in `scripts/{nodes,contact,order}.lean.txt`
+are input to `lean --stdin` via auxiliary.sh. They are outside the default
+Lake build and the 237-declaration audit.
+
 ## What the default check covers
 
 The only target in `certxiv.json` is the Lean 4.36.0 package in
@@ -27,7 +68,7 @@ bounds, specialization, the geometric hypotheses of the orbit argument,
 descent and finiteness. The nine-root degree conclusion is
 `2N ≤ 1833(2g−2)`. The window `12 ≤ N ≤ 1832` requires genus two **over the
 rationals** and uses low-degree exclusions from
-[Paper 4](https://aixiv.online/abs/2612.04759). Carlson’s exclusion applies
+[Paper 4](https://certxiv.org/abs/certxiv:2612.00123v1). Carlson’s exclusion applies
 on nine roots. The missing radical on an eight-root surface can introduce
 branching. Grid symmetry and reparametrization invariance of jets have
 different roles. The Lean package does not formalize these geometric
@@ -38,7 +79,7 @@ arguments or the analytic and sheaf-theoretic inputs.
 Run from the repository root. To limit scheduling on Linux, pin the shell to two permitted CPUs.
 
 ```bash
-sha256sum -c evidence/SHA256SUMS
+sha256sum -c SHA256SUMS
 cd lean/hyperbolicity-jets-cert
 ulimit -s 8192
 export LEAN_NUM_THREADS=2
@@ -64,7 +105,7 @@ is a separate full-file Lean command for the umbrella environment.
 
 ## External calculations
 
-The manuscript's 60 listings and additional verbatim content test are
+The extended monograph's 60 listings and additional verbatim content test are
 represented in `scripts/`. Shell sequences retain the printed order within
 each calculation. The three Lean excerpts use the implicit prelude.
 `scalar.inc` is the alternative inner loop in Appendix E. The replay uses

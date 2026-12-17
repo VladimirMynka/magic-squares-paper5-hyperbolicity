@@ -20,7 +20,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Verify SHA-256 manifest
-        run: sha256sum -c evidence/SHA256SUMS
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c evidence/SHA256SUMS
+          python3 scripts/extract_statements.py
+          git diff --exit-code -- evidence/lean_theorem_statements.txt evidence/all_237_signatures.txt
+          test -z "$(git ls-files '*.lean' | grep -v '^lean/hyperbolicity-jets-cert/' || true)"
+
+      - name: Check the external reflection identity
+        run: |
+          node scripts/reflection.js > "$RUNNER_TEMP/reflection.txt"
+          diff -u <(printf '%s 0\n' {0..8}) "$RUNNER_TEMP/reflection.txt"
 
       - name: Install elan and Lean 4.36.0
         run: |
@@ -29,6 +39,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Check Lean toolchain version
+        working-directory: lean/hyperbolicity-jets-cert
         run: lean --version
 
       - name: Build Certificates
