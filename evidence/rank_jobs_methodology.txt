@@ -17,7 +17,7 @@ jobs (prepare.js)       706    389   198   153   1446
 smoothJobs              668    938   229     0   1835
 
 Higher jobs cover orders 12 through 24 on deletions and 12, 16, 24 on
-511. Smooth jobs cover orders 1 through 12 (smooth.js, 1547 systems)
+511. Smooth jobs cover orders 2 through 12 (no order-1 character survives; smooth.js, 1547 systems)
 plus 13 through 16 on 510 (smooth510.js, 288 systems). A job represents
 a surviving character orbit, not an individual curve or a sampled order.
 Use the archive's reps on 511 and the least submask under the stabilizer

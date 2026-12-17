@@ -16,4 +16,4 @@ Theorem numbers refer to the short manuscript. Use [the digest](lean_theorem_sta
 
 The extended monograph preserves independent studies of low symmetric powers, reflexive tensors and auxiliary equations. The full Wave4 archive, its extra declarations and the [3,281 external ranks](rank_jobs_methodology.txt) are separate from the six modules. See §10 and Appendix A for the replay boundary.
 
-The citation service automatically matched Carlson to a different work. Use [Carlson's preprint](https://aixiv.online/abs/2612.02329) directly. The bibliography assigns no DOI to it.
+For Carlson's preprint use [aiXiv:2612.02329](https://aixiv.online/abs/2612.02329) directly; the bibliography assigns no DOI to it.
